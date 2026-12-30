@@ -2572,11 +2572,10 @@ function renderGuideShotCard() {
     </div>`;
 }
 function defaultInsurance(m) {
-  if (m.id === 'm3') return 7000;
-  if (m.id === 'm3-lr' || m.id === 'my-std' || m.id === 'my-lr') return 7500;
-  if (m.id === 'm3p' || m.id === 'my-awd' || m.id === 'myl') return 8000;
-  if (m.id.includes('perf')) return 9000;
-  return 7500;
+  let vehiclePrice = m.price;
+  try { vehiclePrice = calcConfigPrice(m).total || m.price; } catch (e) {}
+  // 首年保险参考价：随车型版本与选配后车价自动生成，四舍五入到百元
+  return Math.round((4200 + vehiclePrice * 0.012) / 100) * 100;
 }
 const SHOT_EXCLUDED_BENEFITS = new Set(['repurchase', 'tradein']);
 function getBenefitItems(m) {
@@ -2988,7 +2987,7 @@ function syncLandingInputs() {
   document.getElementById('insurance').value = landingOpts.insurance;
   document.getElementById('regFee').value = landingOpts.regFee;
   document.getElementById('hintInsurance').textContent =
-    landingOpts.insuranceManual ? '已手动修改' : `参考 ${fmtN(defaultInsurance(curModel))}（按车型）`;
+    landingOpts.insuranceManual ? '已手动修改' : `自动生成 ${fmtN(defaultInsurance(curModel))}（按版本与选配车价）`;
   syncPurchaseUI();
 }
 function resetLandingOpts() {
