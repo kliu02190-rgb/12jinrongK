@@ -4755,5 +4755,18 @@ function syncShotButtonLabels() {
 }
 syncShotButtonLabels();
 </script>
+<script>
+(function(){
+  try{
+    var checked=new Date(DATA.policy_checked+'T00:00:00'), deadline=new Date(DATA.promo_deadline+'T23:59:59'), now=new Date();
+    var ageDays=Math.floor((now-checked)/86400000), leftDays=Math.ceil((deadline-now)/86400000);
+    var warn = ageDays>7 || leftDays<0;
+    var el=document.createElement('div');
+    el.style.cssText='margin:10px 14px;padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.5;'+(warn?'background:#FFF3E0;color:#8A5A00;':'background:#EDF4FB;color:#2B3440;');
+    el.textContent=(warn?'⚠️ 政策口径可能已过期，请先核对门店最新政策再报价。':'政策口径已核对')+' 数据版 '+DATA.data_version+' · 核对日期 '+DATA.policy_checked+' · 权益截止 '+DATA.promo_deadline+(leftDays>=0?'（还剩 '+leftDays+' 天）':'（已截止）')+' · 每周一自动核对更新';
+    document.body.prepend(el);
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
