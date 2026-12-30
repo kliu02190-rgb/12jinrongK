@@ -3656,13 +3656,12 @@ function renderModelStrip() {
   document.querySelectorAll('.model-chip').forEach(btn => {
     btn.onclick = () => {
       curModel = DATA.models.find(x => x.id === btn.dataset.id);
-      if (!landingOpts.insuranceManual) {
-        landingOpts.insurance = defaultInsurance(curModel);
-        saveLandingOpts();
-      }
-      syncLandingInputs();
       ensureValidScheme(curModel);
       ensureValidConfig(curModel);
+      landingOpts.insuranceManual = false;
+      landingOpts.insurance = defaultInsurance(curModel);
+      saveLandingOpts();
+      syncLandingInputs();
       renderDisplay();
     };
   });
