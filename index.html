@@ -2572,10 +2572,12 @@ function renderGuideShotCard() {
     </div>`;
 }
 function defaultInsurance(m) {
+  // 上海首年保险参考价（含交强险+车损险+300万三者+座位险），按版本定档，选配另加
+  const base = { 'm3':6800, 'm3-lr':7200, 'm3p':7800, 'm3-perf':9200, 'my-std':7100, 'my-lr':7600, 'my-awd':8200, 'my-perf':9600, 'myl':8800 };
   let vehiclePrice = m.price;
   try { vehiclePrice = calcConfigPrice(m).total || m.price; } catch (e) {}
-  // 首年保险参考价：随车型版本与选配后车价自动生成，四舍五入到百元
-  return Math.round((4200 + vehiclePrice * 0.012) / 100) * 100;
+  const optionsDelta = Math.max(0, vehiclePrice - m.price) * 0.006;
+  return Math.round(((base[m.id] || 7200) + optionsDelta) / 100) * 100;
 }
 const SHOT_EXCLUDED_BENEFITS = new Set(['repurchase', 'tradein']);
 function getBenefitItems(m) {
@@ -2959,7 +2961,7 @@ function loadLandingOpts() {
   try {
     const saved = JSON.parse(localStorage.getItem(LS_LANDING_KEY) || 'null');
     if (saved) {
-      landingOpts = { ...LANDING_DEFAULTS, insurance: defaultInsurance(curModel), ...saved };
+      landingOpts = { ...LANDING_DEFAULTS, ...saved, insuranceManual: false, insurance: defaultInsurance(curModel) };
       if (!landingOpts.oldCarKind && landingOpts.fuelCost > 0) landingOpts.oldCarKind = 'ice';
     }
   } catch { landingOpts = { ...LANDING_DEFAULTS, insurance: defaultInsurance(curModel) }; }
@@ -2987,7 +2989,7 @@ function syncLandingInputs() {
   document.getElementById('insurance').value = landingOpts.insurance;
   document.getElementById('regFee').value = landingOpts.regFee;
   document.getElementById('hintInsurance').textContent =
-    landingOpts.insuranceManual ? '已手动修改' : `自动生成 ${fmtN(defaultInsurance(curModel))}（按版本与选配车价）`;
+    landingOpts.insuranceManual ? '已手动修改' : `上海参考 ${fmtN(defaultInsurance(curModel))}（按版本自动生成）`;
   syncPurchaseUI();
 }
 function resetLandingOpts() {
