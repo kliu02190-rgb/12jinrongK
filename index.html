@@ -4785,6 +4785,14 @@ syncShotButtonLabels();
     function row(m){var z=m.zero||m.rate25||{}; return '<b>'+m.name+'</b><br>指导价 '+fmt(m.price)+' · 首付 '+fmt(z.down||m.down0)+' · 月供 '+fmt(z.monthly)+'/月'}
     function render(){var ma=DATA.models[a.value], mb=DATA.models[b.value]; var za=ma.zero||ma.rate25||{}, zb=mb.zero||mb.rate25||{};
       out.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div>'+row(ma)+'</div><div>'+row(mb)+'</div></div><div style="margin-top:8px;color:#2F7FC4;font-weight:600">差价 '+fmt(Math.abs(ma.price-mb.price))+' · 月供差 '+fmt(Math.abs((za.monthly||0)-(zb.monthly||0)))+'/月</div>';}
+    var btn=document.createElement('button'); btn.textContent='导出对比截图'; btn.style.cssText='margin-top:12px;width:100%;padding:12px;border:0;border-radius:12px;background:#2F7FC4;color:#fff;font-weight:700';
+    btn.onclick=function(){var ma=DATA.models[a.value],mb=DATA.models[b.value],za=ma.zero||ma.rate25||{},zb=mb.zero||mb.rate25||{};
+      var c=document.createElement('canvas');c.width=900;c.height=560;var x=c.getContext('2d');x.fillStyle='#F4F7FA';x.fillRect(0,0,900,560);x.fillStyle='#2B3440';x.font='bold 36px sans-serif';x.fillText('特斯拉双版本对比',40,60);
+      x.font='24px sans-serif';[ma,mb].forEach(function(m,i){var z=m.zero||m.rate25||{};var ox=40+i*430;x.fillStyle='#fff';x.fillRect(ox,90,400,300);x.fillStyle='#2B3440';x.font='bold 26px sans-serif';x.fillText(m.name,ox+24,145);x.font='24px sans-serif';x.fillText('指导价 '+fmt(m.price),ox+24,205);x.fillText('首付 '+fmt(z.down||m.down0),ox+24,260);x.fillText('月供 '+fmt(z.monthly)+'/月',ox+24,315);});
+      x.fillStyle='#2F7FC4';x.font='bold 28px sans-serif';x.fillText('差价 '+fmt(Math.abs(ma.price-mb.price))+' · 月供差 '+fmt(Math.abs((za.monthly||0)-(zb.monthly||0)))+'/月',40,455);
+      x.fillStyle='#7A8794';x.font='20px sans-serif';x.fillText('权益须2027.01.31前下单 · 补贴上海细则还没公布，具体等细则公布',40,505);
+      var aEl=document.createElement('a');aEl.download='特斯拉双版本对比.png';aEl.href=c.toDataURL('image/png');aEl.click();};
+    box.appendChild(btn);
     a.onchange=render; b.onchange=render; render();
   }catch(e){}
 })();
