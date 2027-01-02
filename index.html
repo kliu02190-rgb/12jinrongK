@@ -1610,13 +1610,13 @@ body.is-fullscreen .topbar{padding:8px clamp(12px,2vw,32px)}
               <label>置换/报废补贴（元）</label>
               <input type="number" id="subsidy" value="0" step="1000" min="0">
               <div class="hint">提车后政府发放，不抵提车前 · 过户+开票上牌须 12.31 前 · 多数地区 1.10 前申报（用完即止）</div>
-              <div class="subsidy-risk" id="subsidyRiskPersonal">⚠️ 过户+开票上牌须 2026.12.31 前 · 多数地区 2027.1.10 前申报（用完即止） · 上海需摇号，名额有限</div>
+              <div class="subsidy-risk" id="subsidyRiskPersonal">2027年有置换补贴，具体细则还没公布 · 金额/条件/申领方式以官方细则为准，不承诺到账</div>
               <div class="subsidy-company-note" id="subsidyCompanyNote" style="display:none">ℹ️ 政府购车补贴仅个人可享受，公司购车不适用</div>
             </div>
             <div class="landing-field" id="newPurchaseSubsidyFieldWrap">
               <label>新购补贴（元）</label>
               <input type="number" id="newPurchaseSubsidy" value="0" step="1000" min="0">
-              <div class="hint">提车后政府发放 · 与置换不一定同享 · 凭证须 2026 年内</div>
+              <div class="hint">2027年有新购补贴，具体细则还没公布 · 与置换能否同享以官方细则为准，不承诺到账</div>
             </div>
             <div class="landing-field">
               <label>首年保险（元）</label>
@@ -1671,7 +1671,7 @@ body.is-fullscreen .topbar{padding:8px clamp(12px,2vw,32px)}
 <div id="guideShotCard" aria-hidden="true"></div>
 
 <script>
-const DATA = {"models":[{"id":"m3","name":"Model 3 后驱标续","price":235500,"m3_insurance_subsidy":0,"tax":10420,"down0":39900,"zero":{"down":39900,"loan":195600,"monthly":3260,"interest":0,"balloon":0,"total_fin":235500},"easy":{"down":39900,"loan":155700,"monthly":2595,"interest":0,"balloon":39900,"balloon_note":"39900","total_fin":235500},"landing0":57840},{"id":"m3-lr","name":"Model 3 长续航后驱","price":259500,"m3_insurance_subsidy":0,"tax":11482,"down0":39900,"zero":{"down":39900,"loan":219600,"monthly":3660,"interest":0,"balloon":0,"total_fin":259500},"easy":{"down":39900,"loan":179700,"monthly":2995,"interest":0,"balloon":39900,"balloon_note":"39900","total_fin":259500},"landing0":59402},{"id":"m3p","name":"Model 3 长续航全驱","price":285500,"m3_insurance_subsidy":0,"tax":12633,"down0":39900,"zero":{"down":39900,"loan":245600,"monthly":4094,"interest":0,"balloon":0,"total_fin":285540},"easy":{"down":39900,"loan":205700,"monthly":3429,"interest":0,"balloon":39900,"balloon_note":"39900","total_fin":285540},"landing0":61053},{"id":"m3-perf","name":"Model 3 高性能全驱","price":339500,"m3_insurance_subsidy":0,"tax":15000,"down0":50925,"rate25":{"down":50925,"loan":288575,"monthly":5411,"interest":36085,"balloon":0,"total_fin":375585},"landing0":75445},{"id":"my-std","name":"Model Y 后驱标续","price":263500,"m3_insurance_subsidy":0,"tax":11659,"down0":39900,"zero":{"down":39900,"loan":223600,"monthly":3727,"interest":0,"balloon":0,"total_fin":263520},"easy":{"down":39900,"loan":183700,"monthly":3062,"interest":0,"balloon":39900,"balloon_note":"39900","total_fin":263520},"landing0":59579},{"id":"my-lr","name":"Model Y 长续航后驱","price":288500,"m3_insurance_subsidy":0,"tax":12765,"down0":39900,"zero":{"down":39900,"loan":248600,"monthly":4144,"interest":0,"balloon":0,"total_fin":288540},"easy":{"down":39900,"loan":208700,"monthly":3479,"interest":0,"balloon":39900,"balloon_note":"39900","total_fin":288540},"landing0":60685},{"id":"my-awd","name":"Model Y 长续航全驱","price":313500,"m3_insurance_subsidy":0,"tax":13872,"down0":39900,"zero":{"down":39900,"loan":273600,"monthly":4560,"interest":0,"balloon":0,"total_fin":313500},"easy":{"down":39900,"loan":233700,"monthly":3895,"interest":0,"balloon":39900,"balloon_note":"39900","total_fin":313500},"landing0":62292},{"id":"my-perf","name":"Model Y 高性能全驱","price":369000,"m3_insurance_subsidy":0,"tax":15000,"down0":55350,"rate25":{"down":55350,"loan":313650,"monthly":5881,"interest":39210,"balloon":0,"total_fin":408210},"landing0":79870},{"id":"myl","name":"Model Y L 六座版","price":339000,"m3_insurance_subsidy":0,"tax":15000,"down0":59900,"zero":{"down":59900,"loan":279100,"monthly":4652,"interest":0,"balloon":0,"total_fin":339020},"easy":{"down":59900,"loan":239200,"monthly":3987,"interest":0,"balloon":39900,"balloon_note":"39900","total_fin":339020},"landing0":83420}],"promo_deadline":"2027-01-31","data_version":"2026.12.29","policy_source":"特斯拉中国 · 现行福利活动（2026.12.29更新）","policy_checked":"2026-12-29"};
+const DATA = {"models":[{"id":"m3","name":"Model 3 后驱标续","price":235500,"m3_insurance_subsidy":0,"tax":10420,"down0":39900,"zero":{"down":39900,"loan":195600,"monthly":3260,"interest":0,"balloon":0,"total_fin":235500},"easy":{"down":39900,"loan":155700,"monthly":2595,"interest":0,"balloon":39900,"balloon_note":"39900","total_fin":235500},"landing0":57840},{"id":"m3-lr","name":"Model 3 长续航后驱","price":259500,"m3_insurance_subsidy":0,"tax":11482,"down0":39900,"zero":{"down":39900,"loan":219600,"monthly":3660,"interest":0,"balloon":0,"total_fin":259500},"easy":{"down":39900,"loan":179700,"monthly":2995,"interest":0,"balloon":39900,"balloon_note":"39900","total_fin":259500},"landing0":59402},{"id":"m3p","name":"Model 3 长续航全驱","price":285500,"m3_insurance_subsidy":0,"tax":12633,"down0":39900,"zero":{"down":39900,"loan":245600,"monthly":4094,"interest":0,"balloon":0,"total_fin":285540},"easy":{"down":39900,"loan":205700,"monthly":3429,"interest":0,"balloon":39900,"balloon_note":"39900","total_fin":285540},"landing0":61053},{"id":"m3-perf","name":"Model 3 高性能全驱","price":339500,"m3_insurance_subsidy":0,"tax":15000,"down0":50925,"rate25":{"down":50925,"loan":288575,"monthly":5411,"interest":36085,"balloon":0,"total_fin":375585},"landing0":75445},{"id":"my-std","name":"Model Y 后驱标续","price":263500,"m3_insurance_subsidy":0,"tax":11659,"down0":39900,"zero":{"down":39900,"loan":223600,"monthly":3727,"interest":0,"balloon":0,"total_fin":263520},"easy":{"down":39900,"loan":183700,"monthly":3062,"interest":0,"balloon":39900,"balloon_note":"39900","total_fin":263520},"landing0":59579},{"id":"my-lr","name":"Model Y 长续航后驱","price":288500,"m3_insurance_subsidy":0,"tax":12765,"down0":39900,"zero":{"down":39900,"loan":248600,"monthly":4144,"interest":0,"balloon":0,"total_fin":288540},"easy":{"down":39900,"loan":208700,"monthly":3479,"interest":0,"balloon":39900,"balloon_note":"39900","total_fin":288540},"landing0":60685},{"id":"my-awd","name":"Model Y 长续航全驱","price":313500,"m3_insurance_subsidy":0,"tax":13872,"down0":39900,"zero":{"down":39900,"loan":273600,"monthly":4560,"interest":0,"balloon":0,"total_fin":313500},"easy":{"down":39900,"loan":233700,"monthly":3895,"interest":0,"balloon":39900,"balloon_note":"39900","total_fin":313500},"landing0":62292},{"id":"my-perf","name":"Model Y 高性能全驱","price":369000,"m3_insurance_subsidy":0,"tax":15000,"down0":55350,"rate25":{"down":55350,"loan":313650,"monthly":5881,"interest":39210,"balloon":0,"total_fin":408210},"landing0":79870},{"id":"myl","name":"Model Y L 六座版","price":339000,"m3_insurance_subsidy":0,"tax":15000,"down0":59900,"zero":{"down":59900,"loan":279100,"monthly":4652,"interest":0,"balloon":0,"total_fin":339020},"easy":{"down":59900,"loan":239200,"monthly":3987,"interest":0,"balloon":39900,"balloon_note":"39900","total_fin":339020},"landing0":83420}],"promo_deadline":"2027-01-31","data_version":"2027.01.02","policy_source":"特斯拉中国 · 现行福利活动（2027.01.02更新）","policy_checked":"2027-01-02"};
 
 const SCHEME_ORDER = ['zero', 'easy'];
 const TERM_YEARS = [1, 2, 3, 4, 5];
@@ -1728,8 +1728,8 @@ const LS_INSTALL_HINT_KEY = 'k_tesla_install_hint_dismissed';
 const LANDING_DEFAULTS = { tradeIn: 0, fuelCost: 0, oldCarKind: '', subsidy: 0, newPurchaseSubsidy: 0, insurance: 7500, regFee: 520, insuranceManual: false, purchaseType: 'personal', loanYears: 5 };
 
 const SUBSIDY_PAYOUT_NOTE = '政府补贴需提车后申领，由财政发放到账，不能抵扣提车前付款。能否领取以审核为准，本页测算不构成承诺。';
-const SUBSIDY_RISK_NOTE = '置换/报废补贴：旧车过户与新车开票、上牌须 2026.12.31 前完成。多数地区申请截止 2027.1.10（资金用完即止），上海需摇号、名额有限。提车后政府审核发放，本页测算不构成领取承诺。';
-const SUBSIDY_STACK_NOTE = '新购补贴与置换/报废补贴不一定能同时享受，最终现金成本已按所填金额测算，请按当地政策核对实际可领。';
+const SUBSIDY_RISK_NOTE = '2027年置换补贴：政策方向已明确会有，但具体细则还没公布。补贴金额、旧车条件、发票/登记日期要求和上海申领方式均以官方细则为准，本页金额仅为预估测算，不构成领取或到账承诺。';
+const SUBSIDY_STACK_NOTE = '2027年新购补贴：具体细则还没公布，与置换补贴能否同时享受、金额和申领方式以官方细则为准。本页按所填金额预估，不承诺领取和到账时间。';
 const GOV_TRADE_SUBSIDY_HINT = '过户+开票上牌须 12.31 前 · 多数地区 1.10 前申报（用完即止）';
 const STOCK_INCENTIVE = { m3: 10000, my: 4000 };
 const CASH_DISCOUNT_NAME = '限时尾款立减';
@@ -1964,7 +1964,7 @@ function getDataVersion() {
   return DATA.data_version || '2026.12.29';
 }
 function getPolicySource() {
-  return DATA.policy_source || '特斯拉中国 · 现行福利活动（2026.12.29更新）';
+  return DATA.policy_source || '特斯拉中国 · 现行福利活动（2027.01.02更新）';
 }
 function getPolicyChecked() {
   return DATA.policy_checked || '';
@@ -3059,7 +3059,7 @@ function renderPromoBanner() {
     el.innerHTML = `⚠️ 限时权益已截止，以下数据仅供参考，请以门店最新政策为准`;
     el.className = 'promo-banner show expired';
   } else {
-    el.innerHTML = `<div>特斯拉限时 · 须 <span class="hl">${promoDeadlineShort()}</span> 前下单 · 按订单提车 · M3 立减 1万 / MY 4000</div><div style="margin-top:3px;opacity:.92">政府置换补贴 · 过户开票须 <span class="hl">12.31</span> 前 · 多数地区 <span class="hl">1.10</span> 前申报（用完即止）</div>`;
+    el.innerHTML = `<div>特斯拉限时 · 须 <span class="hl">${promoDeadlineShort()}</span> 前下单 · 按订单提车 · M3 立减 1万 / MY 4000</div><div style="margin-top:3px;opacity:.92">2027置换/新购补贴 · 具体细则<span class="hl">还没公布</span> · 金额为预估，不承诺到账</div>`;
     el.className = 'promo-banner show active';
   }
 }
