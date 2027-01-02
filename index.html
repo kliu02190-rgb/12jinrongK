@@ -1547,7 +1547,7 @@ body.is-fullscreen .topbar{padding:8px clamp(12px,2vw,32px)}
             <button type="button" class="down-reset" onclick="resetDownPayment()">恢复默认</button>
             <span class="down-hint" id="hintDown">选方案后可调整首付，月供会自动重算</span>
           </div>
-          <div class="purchase-bar" id="purchaseBar">
+          <div class="purchase-bar" id="purchaseBar" style="display:none">
             <span class="purchase-label">购车主体</span>
             <div class="purchase-toggle">
               <button type="button" class="purchase-btn active" data-type="personal" onclick="setPurchaseType('personal')">👤 个人购买</button>
@@ -2297,7 +2297,7 @@ function ensureValidScheme(m) {
   if (!order.includes(curScheme)) curScheme = order[0];
 }
 function isCompanyPurchase() {
-  return (landingOpts.purchaseType || 'personal') === 'company';
+  return false;
 }
 function calcCompanyTax(price) {
   const taxed = Math.round(price);
