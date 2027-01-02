@@ -4786,14 +4786,17 @@ syncShotButtonLabels();
     function render(){var ma=DATA.models[a.value], mb=DATA.models[b.value]; var za=ma.zero||ma.rate25||{}, zb=mb.zero||mb.rate25||{};
       out.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div>'+row(ma)+'</div><div>'+row(mb)+'</div></div><div style="margin-top:8px;color:#2F7FC4;font-weight:600">差价 '+fmt(Math.abs(ma.price-mb.price))+' · 月供差 '+fmt(Math.abs((za.monthly||0)-(zb.monthly||0)))+'/月</div>';}
     var btn=document.createElement('button'); btn.textContent='导出对比截图'; btn.style.cssText='margin-top:12px;width:100%;padding:12px;border:0;border-radius:12px;background:#2F7FC4;color:#fff;font-weight:700';
-    btn.onclick=function(){
-      var clone=box.cloneNode(true); var cb=clone.querySelector('button'); if(cb)cb.remove();
-      clone.querySelectorAll('select').forEach(function(sel,i){var d=document.createElement('div');d.textContent=sel.options[sel.selectedIndex].text;d.style.cssText='padding:10px;border-radius:10px;border:1px solid #D7E3EE;background:#fff';sel.replaceWith(d);});
-      var w=box.offsetWidth, h=box.offsetHeight;
-      var html=new XMLSerializer().serializeToString(clone);
-      var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml">'+html+'</div></foreignObject></svg>';
-      var img=new Image(); img.onload=function(){var c=document.createElement('canvas');c.width=w*2;c.height=h*2;var x=c.getContext('2d');x.scale(2,2);x.fillStyle='#F4F7FA';x.fillRect(0,0,w,h);x.drawImage(img,0,0);var aEl=document.createElement('a');aEl.download='特斯拉双版本对比截图.png';aEl.href=c.toDataURL('image/png');aEl.click();};
-      img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+    btn.onclick=async function(){
+      var old=btn.textContent; btn.disabled=true; btn.textContent='生成中…';
+      try{
+        await ensureHtml2Canvas();
+        btn.style.display='none';
+        var canvas=await html2canvas(box,{scale:2,backgroundColor:'#F4F5F7',logging:false,useCORS:true,allowTaint:true,foreignObjectRendering:false});
+        btn.style.display='';
+        var blob=await canvasToShotBlob(canvas);
+        await deliverShotBlob(blob,'tesla-compare-'+new Date().toISOString().slice(0,10)+'.jpg');
+      }catch(e){ btn.style.display=''; alert('截图生成失败，请重试'); }
+      btn.disabled=false; btn.textContent=old;
     };
     box.appendChild(btn);
     a.onchange=render; b.onchange=render; render();
