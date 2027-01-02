@@ -1553,6 +1553,7 @@ body.is-fullscreen .topbar{padding:8px clamp(12px,2vw,32px)}
               <button type="button" class="purchase-btn active" data-type="personal" onclick="setPurchaseType('personal')">👤 个人购买</button>
               <button type="button" class="purchase-btn" data-type="company" onclick="setPurchaseType('company')">🏢 公司购买</button>
             </div>
+            <div class="hint" id="plateNote" style="margin-top:6px">上海个人非营运：继续免费申领新能源专用牌照额度</div>
           </div>
         </div>
       </div>
@@ -2335,6 +2336,8 @@ function syncPurchaseUI() {
   const coNote = document.getElementById('subsidyCompanyNote');
   if (risk) risk.style.display = isCo ? 'none' : 'block';
   if (coNote) coNote.style.display = isCo ? 'block' : 'none';
+  const plate = document.getElementById('plateNote');
+  if (plate) plate.textContent = isCo ? '⚠️ 上海公司名义2027年起不再免费申领新能源牌照额度（2026.12.31 24点前已提交购车资格查询的过渡期除外，资格通过后90天有效），未提交的走竞拍额度，报价不要默认免费牌' : '上海个人非营运：继续免费申领新能源专用牌照额度';
 }
 function buildLandingRows(fin, landing) {
   const rows = [];
@@ -4137,7 +4140,7 @@ function copyWechat() {
   if (landing.subsidyApplied) text += `⚠️ ${SUBSIDY_PAYOUT_NOTE}\n`;
   if ((landing.subsidy || 0) > 0 && !isCompanyPurchase()) text += `⚠️ ${SUBSIDY_RISK_NOTE}\n`;
   if (bothSubsidiesFilled(landing)) text += `⚠️ ${SUBSIDY_STACK_NOTE}\n`;
-  if (isCompanyPurchase()) text += `ℹ️ 公司购车不可享受置换/报废及新购补贴\n`;
+  if (isCompanyPurchase()) text += `ℹ️ 公司购车不可享受置换/报废及新购补贴；上海公司名义2027年起不再免费申领新能源牌照额度（2026.12.31 24点前已提交购车资格查询的过渡期除外），未提交走竞拍额度\n`; else text += `上海个人非营运继续免费申领新能源专用牌照额度\n`;
   const expired = promoExpiredNoteText();
   if (expired) text += `${expired}\n`;
   text += `${isPromoExpired() ? '仅供参考' : '限时权益'} · 以金融批复为准\n—— ${getAdvisorLabel()}`;
