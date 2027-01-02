@@ -4808,5 +4808,26 @@ syncShotButtonLabels();
   }catch(e){}
 })();
 </script>
+<script>
+(function(){
+  var box=document.createElement('div');
+  box.style.cssText='margin:14px;padding:16px;border-radius:18px;background:#fff;box-shadow:0 4px 20px rgba(43,52,64,.08);color:#2B3440';
+  function card(name,price,range,acc,batt,wheel){return '<div style="border:1px solid #E3EBF2;border-radius:14px;padding:12px"><b>'+name+'</b><div style="color:#C0392B;font-weight:800;font-size:20px;margin:6px 0">'+price+'</div><div style="font-size:13px;line-height:1.8">表显续航 '+range+'<br>加速 '+acc+'<br>'+batt+'<br>轮毂 '+wheel+'</div></div>'}
+  box.innerHTML='<div style="font-weight:800;font-size:18px">一图看懂 · 车型参数</div><div style="font-size:12px;color:#7A8794;margin:4px 0 12px">中国大陆在售 · 限时至2027.1.31 · 核验2026.12.30</div>'
+  +'<div style="font-weight:700;margin:10px 0">特斯拉 MODEL 3</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'
+  +card('Model 3 后轮驱动版','23.55万 限时22.55万','459km','6.1秒','磷酸铁锂 62.5kWh · 170kW','18英寸光子 / 选配19英寸深色新星 +6,000')
+  +card('Model 3 长续航后轮驱动版','25.95万 限时24.95万','613km','5.2秒','三元锂 78.4kWh · 250kW','18英寸光子 / 选配19英寸深色新星 +6,000')
+  +card('Model 3 长续航全轮驱动版','28.55万 限时27.55万','579km','3.8秒','三元锂 78.4kWh · 250kW','18英寸光子 / 选配19英寸深色新星 +6,000')
+  +card('Model 3 Performance 高性能全轮驱动版','33.95万 无立减','513km','3.1秒*','三元锂 78.4kWh · 250kW','19英寸曲速轮毂')
+  +'</div><div style="font-weight:700;margin:16px 0 10px">特斯拉 MODEL Y</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'
+  +card('Model Y 后轮驱动版','26.35万 限时25.95万','434km','5.9秒','磷酸铁锂 62.5kWh · 170kW','19英寸交互风暴 / 选配20英寸螺旋风暴 +8,000')
+  +card('Model Y 长续航后轮驱动版','28.85万 限时28.45万','571km','5.6秒','三元锂 78.4kWh · 250kW','19英寸交互风暴 / 选配20英寸螺旋风暴 +8,000')
+  +card('Model Y 长续航全轮驱动版','31.35万 限时30.95万','533km','4.3秒','三元锂 78.4kWh · 250kW','19英寸交互风暴 / 选配20英寸螺旋风暴 +8,000')
+  +card('Model Y L 六座全轮驱动','33.90万 限时33.50万','563km','4.5秒','三元锂 82kWh · 250kW','19英寸旋动机甲 / 新增20英寸轮毂选配')
+  +card('Model Y Performance 高性能全轮驱动版','36.90万 无立减','492km','3.5秒*','三元锂 78.4kWh · 250kW','21英寸蛛网轮毂 2.0')
+  +'</div><div style="font-size:12px;color:#7A8794;margin-top:12px;line-height:1.6">Model Y L 已有20英寸轮毂选配，选配价格和表显续航以订购页为准。限时价按2027年1月31日前尾款立减计算，高性能版不参与。CLTC为官网认证续航，表显按标配轮毂。</div>';
+  document.body.appendChild(box);
+})();
+</script>
 </body>
 </html>
